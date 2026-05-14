@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Journal | A_HECHU</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:
+  "Yu Gothic",
+  "Hiragino Sans",
+  sans-serif;
+
+  background:#faf8f5;
+  color:#111;
+}
+
+.container{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+
+  padding:120px 24px;
+}
+
+/* =======================
+fade
+======================= */
+
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+
+  transition:
+  opacity 1.2s ease,
+  transform 1.2s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =======================
+header
+======================= */
+
+.page-top{
+  margin-bottom:80px;
+}
+
+.page-category{
+  font-size:10px;
+  letter-spacing:4px;
+  color:#888;
+
+  margin-bottom:18px;
+}
+
+.page-title{
+  font-size:28px;
+  font-weight:300;
+  line-height:1.6;
+
+  margin-bottom:20px;
+}
+
+.page-date{
+  font-size:11px;
+  letter-spacing:2px;
+  color:#888;
+}
+
+/* =======================
+image
+======================= */
+
+.main-image{
+  margin-bottom:70px;
+}
+
+.main-image img{
+  width:100%;
+  display:block;
+}
+
+/* =======================
+content
+======================= */
+
+.content{
+  margin-bottom:80px;
+}
+
+.content p{
+  font-size:13px;
+  line-height:2.5;
+  color:#444;
+
+  margin-bottom:32px;
+}
+
+/* =======================
+line
+======================= */
+
+.line{
+  width:100%;
+  height:1px;
+  background:#e5e5e5;
+
+  margin:90px 0;
+}
+
+/* =======================
+back
+======================= */
+
+.back{
+  text-align:center;
+}
+
+.back a{
+  text-decoration:none;
+  color:#111;
+
+  font-size:12px;
+  letter-spacing:4px;
+}
+
+/* =======================
+logo
+======================= */
+
+.logo{
+  position:fixed;
+  top:24px;
+  left:24px;
+
+  font-size:13px;
+  letter-spacing:4px;
+
+  z-index:10;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+  A_HECHU
+</div>
+
+<div class="container">
+
+  <!-- top -->
+
+  <div class="page-top fade">
+
+    <div class="page-category">
+      JOURNAL
+    </div>
+
+    <h1 class="page-title">
+      new collection
+    </h1>
+
+    <div class="page-date">
+      2026 / 05 / 11
+    </div>
+
+  </div>
+
+  <!-- image -->
+
+  <div class="main-image fade">
+
+    <img src="journal-image.jpg">
+
+  </div>
+
+  <!-- content -->
+
+  <div class="content fade">
+
+    <p>
+      美しさは、シンプルの中に宿る。<br>
+      日常に静かなアクセントを与える、
+      新しいコレクション。
+    </p>
+
+    <p>
+      一枚で空気を変えるような、
+      そんな存在を目指して制作しました。
+    </p>
+
+  </div>
+
+  <!-- line -->
+
+  <div class="line fade"></div>
+
+  <!-- back -->
+
+  <div class="back fade">
+
+    <a href="index.html">
+      BACK
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+
+const fadeElements =
+document.querySelectorAll('.fade');
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+entries.forEach((entry)=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+},{
+threshold:0.2
+});
+
+fadeElements.forEach((el)=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>

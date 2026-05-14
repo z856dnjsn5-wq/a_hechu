@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>A_HECHU</title>
+
+<style>
+
+html{
+  scroll-behavior:smooth;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:
+  "Yu Gothic",
+  "Hiragino Sans",
+  sans-serif;
+
+  background:#faf8f5;
+  color:#111;
+}
+
+/* =======================
+loading
+======================= */
+
+.loading{
+  position:fixed;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100vh;
+
+  background:#000;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  z-index:9999;
+
+  transition:1.5s;
+}
+
+.loading.fade-out{
+  opacity:0;
+  visibility:hidden;
+}
+
+.loading-inner{
+  opacity:0;
+  transform:translateY(10px);
+
+  animation:
+  loadingFade 1.8s ease forwards;
+}
+
+.loading-logo{
+  font-size:32px;
+  letter-spacing:10px;
+  margin-bottom:18px;
+
+  color:#fff;
+
+  text-align:center;
+}
+
+.loading-text{
+  font-size:11px;
+  letter-spacing:4px;
+
+  color:#aaa;
+
+  text-align:center;
+}
+
+@keyframes loadingFade{
+
+  0%{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  100%{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+.inner {
+  font-size: 10px;
+  margin-top: 200px;
+}
+
+/* =======================
+main
+======================= */
+
+.container{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+}
+
+/* =======================
+hero
+======================= */
+
+.hero{
+  height:100vh;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+  padding:40px;
+
+  position:relative;
+}
+
+.logo-small{
+  position:absolute;
+  top:24px;
+  left:24px;
+
+  font-size:14px;
+  letter-spacing:4px;
+}
+
+.hero h1{
+  font-size:38px;
+  font-weight:300;
+  letter-spacing:12px;
+
+  margin-bottom:16px;
+}
+
+.hero p{
+  font-size:12px;
+  letter-spacing:4px;
+  color:#666;
+}
+
+.copy{
+  margin-top:70px;
+
+  font-size:13px;
+  line-height:2.3;
+  color:#444;
+
+  transition-delay:.4s;
+}
+
+.scroll{
+  position:absolute;
+  bottom:80px;
+
+  font-size:10px;
+  letter-spacing:4px;
+  color:#777;
+}
+
+/* =======================
+fade animation
+======================= */
+
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+
+  transition:
+  opacity 1.2s ease,
+  transform 1.2s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.image-block{
+  margin-bottom:120px;
+}
+
+.image-block img{
+  width:100%;
+  display:block;
+}
+
+.left{
+  width:78%;
+}
+
+.right{
+  width:78%;
+  margin-left:auto;
+}
+
+.text{
+  font-size:12px;
+  line-height:2.4;
+  color:#444;
+
+  margin-top:20px;
+}
+
+.text-left{
+  margin-left:24px;
+}
+
+.text-right{
+  text-align:right;
+  margin-right:24px;
+}
+
+/* =======================
+journal
+======================= */
+.journal{
+  padding:0 24px 120px;
+}
+
+.journal h2{
+  font-size:13px;
+  letter-spacing:5px;
+  margin-bottom:40px;
+  font-weight:400;
+}
+
+.journal-item{
+  padding:20px 0;
+  border-bottom:1px solid #ddd;
+}
+
+.journal-item span{
+  font-size:10px;
+  color:#888;
+  letter-spacing:2px;
+}
+
+.journal-item a{
+  margin-top:10px;
+  font-size:14px;
+  letter-spacing:1px;
+  text-decoration:none;
+  color:#111;
+  display:block;
+}
+.journal-more a{
+  margin-top:30px;
+  font-size:14px;
+  letter-spacing:1px;
+  text-align: center;
+  text-decoration:none;
+  color:#111;
+  display:block;
+}
+/* =======================
+shop
+======================= */
+
+.shop-wrap{
+  padding:0 24px 120px;
+}
+
+.shop-btn{
+  width:260px;
+  height:54px;
+
+  border:1px solid #555;
+  border-radius:100px;
+
+  margin:0 auto;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:13px;
+  letter-spacing:5px;
+
+  transition:.3s;
+}
+
+.shop-btn:hover{
+  background:#111;
+  color:#fff;
+}
+
+/* =======================
+footer
+======================= */
+
+footer{
+  padding:80px 24px;
+  text-align:center;
+  border-top:1px solid #eee;
+}
+
+footer h2{
+  font-size:13px;
+  letter-spacing:5px;
+
+  margin-bottom:20px;
+}
+
+.instagram{
+  font-size:12px;
+  color:#666;
+
+  margin-bottom:24px;
+}
+
+.qr{
+  width:90px;
+  height:90px;
+
+  border:1px solid #ccc;
+
+  margin:0 auto;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* =======================
+hamburger menu
+======================= */
+
+.menu-btn{
+  position:fixed;
+  top:24px;
+  right:24px;
+
+  width:32px;
+  height:24px;
+
+  z-index:1000;
+  cursor:pointer;
+}
+
+.menu-btn span{
+  display:block;
+
+  width:100%;
+  height:1px;
+
+  background:#111;
+
+  margin-bottom:8px;
+
+  transition:.4s;
+}
+
+.menu-btn.active span:nth-child(1){
+  transform:
+  translateY(9px)
+  rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2){
+  opacity:0;
+}
+
+.menu-btn.active span:nth-child(3){
+  transform:
+  translateY(-9px)
+  rotate(-45deg);
+}
+
+.menu-nav{
+  position:fixed;
+  top:0;
+  right:-100%;
+
+  width:100%;
+  height:100vh;
+
+  background:#faf8f5;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  gap:32px;
+
+  transition:.6s ease;
+
+  z-index:999;
+}
+
+.menu-nav.active{
+  right:0;
+}
+
+.menu-nav a{
+  color:#111;
+  text-decoration:none;
+
+  font-size:13px;
+  letter-spacing:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =======================
+loading
+======================= -->
+
+<div class="loading"
+id="loading">
+
+  <div class="loading-inner">
+
+    <div class="loading-logo">
+      A_HECHU
+    </div>
+
+    <div class="loading-text">
+      loading...
+    </div>
+
+  </div>
+
+</div>
+
+<div class="container">
+
+<!-- =======================
+hamburger
+======================= -->
+
+<div class="menu-btn"
+id="menuBtn">
+
+  <span></span>
+  <span></span>
+  <span></span>
+
+</div>
+
+<nav class="menu-nav"
+id="menuNav">
+
+  <a href="#top">TOP</a>
+  <a href="#collection">COLLECTION</a>
+  <a href="#journal">JOURNAL</a>
+  <a href="#shop">SHOP</a>
+  <a href="#instagram">INSTAGRAM</a>
+
+</nav>
+
+<!-- =======================
+hero
+======================= -->
+
+<div class="hero"
+id="top">
+
+  <div class="logo-small">
+    A_HECHU
+  </div>
+
+  <h1 class="fade">
+    A_HECHU
+  </h1>
+
+  <p class="fade">
+    simple × mode
+  </p>
+
+  <div class="copy fade">
+    美しさは、シンプルの中に宿る。<br>
+    日常に、静かなアクセントを。
+  </div>
+
+  <div class="scroll">
+    SCROLL
+  </div>
+
+</div>
+
+<!-- =======================
+collection
+======================= -->
+
+<section id="collection">
+
+  <!-- image 01 -->
+
+  <div class="image-block right fade">
+
+    <img src="image1.jpg">
+
+    <div class="text text-left">
+      美しさは、シンプルの中に宿る。
+    </div>
+
+  </div>
+
+  <!-- image 02 -->
+
+  <div class="image-block left fade">
+
+    <img src="image2.jpg">
+
+    <div class="text text-right">
+      装いの空気を変える一枚。
+    </div>
+
+  </div>
+
+  <!-- image 03 -->
+
+  <div class="image-block right fade">
+
+    <img src="image3.jpg">
+
+    <div class="text text-left">
+      静けさの中に、凛とした強さを。
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =======================
+journal
+======================= -->
+
+<section class="journal" id="journal">
+
+  <h2 class="fade">
+    JOURNAL
+  </h2>
+
+  <div class="journal-item fade">
+    <span>2026 / 05 / 11</span>
+    <a href="">new collection</a>
+  </div>
+
+  <div class="journal-item fade">
+    <span>2026 / 05 / 03</span>
+    <a href="">popup information</a>
+  </div>
+
+  <div class="journal-item fade">
+    <span>2026 / 04 / 25</span>
+    <a href="">archive</a>
+  </div>
+  <div class="journal-more fade">
+    <a href="more.html">MOER→</a>
+  </div>
+</section>
+
+
+
+<!-- =======================
+shop
+======================= -->
+
+<div class="shop-wrap"
+id="shop">
+
+  <div class="shop-btn fade">
+    SHOP
+  </div>
+
+</div>
+
+<!-- =======================
+footer
+======================= -->
+
+<footer id="instagram">
+
+  <h2 class="fade">
+    INSTAGRAM
+  </h2>
+
+  <div class="instagram fade">
+    @_a_hechu
+  </div>
+
+  <div class="qr fade">
+    QR
+  </div>
+  <p class="inner">&copy; 2026 a_hechu</p>
+</footer>
+
+</div>
+
+<script>
+
+/* =======================
+reload top
+======================= */
+
+window.onbeforeunload = function () {
+  window.scrollTo(0, 0);
+};
+
+/* =======================
+loading
+======================= */
+
+window.addEventListener("load", ()=>{
+
+const loading =
+document.getElementById("loading");
+
+setTimeout(()=>{
+
+loading.classList.add("fade-out");
+
+},2500);
+
+});
+
+/* =======================
+fade animation
+======================= */
+
+const fadeElements =
+document.querySelectorAll('.fade');
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+entries.forEach((entry)=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('show');
+
+}
+
+});
+
+},{
+threshold:0.2
+});
+
+fadeElements.forEach((el)=>{
+observer.observe(el);
+});
+
+/* =======================
+hamburger menu
+======================= */
+
+const menuBtn =
+document.getElementById("menuBtn");
+
+const menuNav =
+document.getElementById("menuNav");
+
+const menuLinks =
+document.querySelectorAll(".menu-nav a");
+
+menuBtn.addEventListener("click", ()=>{
+
+menuBtn.classList.toggle("active");
+
+menuNav.classList.toggle("active");
+
+});
+
+menuLinks.forEach((link)=>{
+
+link.addEventListener("click", ()=>{
+
+menuBtn.classList.remove("active");
+
+menuNav.classList.remove("active");
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

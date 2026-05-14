@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Topics | A_HECHU</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Yu Gothic","Hiragino Sans",sans-serif;
+  background:#faf8f5;
+  color:#111;
+}
+
+.container{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  padding:120px 24px 80px;
+}
+
+.logo{
+  position:fixed;
+  top:24px;
+  left:24px;
+  font-size:13px;
+  letter-spacing:4px;
+  z-index:10;
+}
+.logo a{
+  text-decoration: none;
+  color:#111;
+}
+
+.page-title{
+  font-size:24px;
+  font-weight:300;
+  letter-spacing:6px;
+  margin-bottom:70px;
+}
+
+.topic-item{
+  border-bottom:1px solid #ddd;
+  padding:28px 0;
+}
+
+.topic-item a{
+  display:block;
+  text-decoration:none;
+  color:#111;
+}
+
+.topic-date{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#888;
+  margin-bottom:12px;
+}
+
+.topic-title{
+  font-size:14px;
+  letter-spacing:2px;
+  line-height:1.8;
+}
+
+.back{
+  text-align:center;
+  margin-top:90px;
+}
+
+.back a{
+  text-decoration:none;
+  color:#111;
+  font-size:12px;
+  letter-spacing:4px;
+}
+
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.journal{
+  padding:0 24px 120px;
+}
+
+.journal h2{
+  font-size:13px;
+  letter-spacing:5px;
+  margin-bottom:40px;
+  font-weight:400;
+}
+
+.journal-item{
+  padding:20px 0;
+  border-bottom:1px solid #ddd;
+}
+
+.journal-item a{
+  text-decoration:none;
+  color:#111;
+  display:block;
+}
+
+.journal-item span{
+  font-size:10px;
+  color:#888;
+  letter-spacing:2px;
+}
+
+.journal-item p{
+  margin-top:10px;
+  font-size:14px;
+  letter-spacing:1px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo"><a href="index.html">A_HECHU</a></div>
+
+<div class="container">
+
+  <h1 class="page-title fade">TOPICS</h1>
+
+  <div class="topic-item fade">
+    <a href="0511.html">
+      <div class="topic-date">2026 / 05 / 11</div>
+      <div class="topic-title">new collection</div>
+    </a>
+  </div>
+
+  <div class="topic-item fade">
+    <a href="journal2.html">
+      <div class="topic-date">2026 / 05 / 03</div>
+      <div class="topic-title">popup information</div>
+    </a>
+  </div>
+
+  <div class="topic-item fade">
+    <a href="journal3.html">
+      <div class="topic-date">2026 / 04 / 25</div>
+      <div class="topic-title">styling archive</div>
+    </a>
+  </div>
+  <section class="journal" id="topics">
+    <h2 class="fade">TOPICS</h2>
+    <div id="topicsList"></div>
+  </section>
+  <div class="back fade">
+    <a href="index.html">BACK</a>
+  </div>
+  
+</div>
+
+<script>
+const fadeElements = document.querySelectorAll('.fade');
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{ threshold:0.2 });
+
+fadeElements.forEach((el)=>{
+  observer.observe(el);
+});
+
+</script>
+<script>
+  fetch("/api/topics")
+    .then(res => res.json())
+    .then(topics => {
+      const list = document.getElementById("topicsList");
+  
+      list.innerHTML = topics.map(topic => `
+        <div class="journal-item fade">
+          <a href="journal.html?slug=${topic.slug}">
+            <span>${topic.date}</span>
+            <p>${topic.title}</p>
+          </a>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>
